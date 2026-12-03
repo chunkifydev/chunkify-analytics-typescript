@@ -27,15 +27,16 @@ export interface BrowserContext {
   os_version?: string | null;
 
   /**
-   * Current document HTTP(S) origin, without credentials. Null when unavailable or
-   * longer than 2048 characters.
+   * HTTP(S) origin of the page the viewer sees, without credentials. In an iframe,
+   * such as an embed, this is the top-level page. Null when unavailable or longer
+   * than 2048 characters.
    */
   page_origin?: string | null;
 
   /**
-   * Current document pathname, without query parameters or fragment. Null when
-   * unavailable or longer than 2048 characters. Paths may contain
-   * application-defined identifiers.
+   * Pathname of the page the viewer sees, without query parameters or fragment. Null
+   * when unavailable, longer than 2048 characters, or when the top-level page of an
+   * iframe is on another site. Paths may contain application-defined identifiers.
    */
   page_path?: string | null;
 
@@ -142,15 +143,16 @@ export interface EventContext {
   os_version?: string | number | boolean | null;
 
   /**
-   * Current document HTTP(S) origin, without credentials. Null when unavailable or
-   * longer than 2048 characters.
+   * HTTP(S) origin of the page the viewer sees, without credentials. In an iframe,
+   * such as an embed, this is the top-level page. Null when unavailable or longer
+   * than 2048 characters.
    */
   page_origin?: string | null;
 
   /**
-   * Current document pathname, without query parameters or fragment. Null when
-   * unavailable or longer than 2048 characters. Paths may contain
-   * application-defined identifiers.
+   * Pathname of the page the viewer sees, without query parameters or fragment. Null
+   * when unavailable, longer than 2048 characters, or when the top-level page of an
+   * iframe is on another site. Paths may contain application-defined identifiers.
    */
   page_path?: string | null;
 
@@ -685,6 +687,12 @@ export interface RenditionPlayingTime {
   playing_time_ms: number;
 
   width: number | null;
+
+  /**
+   * True when Chunkify served its preview because the selected rendition was still
+   * being encoded. The other fields then describe the preview. Omitted otherwise.
+   */
+  preview?: boolean;
 }
 
 /**

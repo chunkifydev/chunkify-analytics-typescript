@@ -16,9 +16,11 @@ export class Renditions extends APIResource {
    * limit bounds returned rows only, while totals and average cover every matching
    * rendition. Average bitrate is sum(bitrate_bps \* playing_time_ms) divided by
    * playing time with a known bitrate. Dimensions, codec, bitrate and frame rate
-   * together identify a rendition. Views can contribute to several renditions and
-   * must not be summed. No cursor, group_by, sort_by or order. Export
-   * resource=renditions includes all matching rows.
+   * together identify a rendition. Playing time on a Chunkify preview served in
+   * place of an encoding rendition forms separate preview rows that are not split by
+   * bitrate. Views can contribute to several renditions and must not be summed. No
+   * cursor, group_by, sort_by or order. Export resource=renditions includes all
+   * matching rows.
    */
   retrieve(
     query: RenditionRetrieveParams | null | undefined = {},
@@ -30,11 +32,12 @@ export class Renditions extends APIResource {
 
 /**
  * One rendition identified by its dimensions, codec, declared bitrate and frame
- * rate.
+ * rate, or a Chunkify preview identified without its bitrate.
  */
 export interface RenditionMetric {
   /**
    * Declared rendition bitrate in bits per second, not measured network throughput.
+   * Preview rows report the bitrate averaged over their playing time.
    */
   bitrate_bps: number | null;
 
@@ -63,6 +66,12 @@ export interface RenditionMetric {
    * returned limit.
    */
   playing_time_ratio: number;
+
+  /**
+   * True for playing time on the Chunkify preview served while the selected
+   * rendition was still being encoded.
+   */
+  preview: boolean;
 
   /**
    * Distinct attempts with positive playing time for this rendition.

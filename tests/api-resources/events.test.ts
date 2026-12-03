@@ -170,6 +170,7 @@ describe('resource events', () => {
             height: 0,
             playing_time_ms: 0,
             width: 0,
+            preview: true,
           },
         ],
         rendition_switch_count: null,
