@@ -8,6 +8,11 @@ on:
   release:
     types: [published]
 
+# id-token lets npm trusted publishing authenticate this workflow.
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   publish:
     if: github.repository == 'chunkifydev/chunkify-analytics-typescript' && !github.event.repository.private
