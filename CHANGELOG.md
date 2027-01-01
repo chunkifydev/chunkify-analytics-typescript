@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/chunkifydev/chunkify-analytics-typescript/compare/v0.10.0...v0.10.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **api:** regenerate analytics SDKs ([9c0ec30](https://github.com/chunkifydev/chunkify-analytics-typescript/commit/9c0ec30385f65261a66c27b6c1eb1a748e1697b1))
+
 ## [0.10.0](https://github.com/chunkifydev/chunkify-analytics-typescript/compare/v0.9.0...v0.10.0) (2026-11-24)
 
 
